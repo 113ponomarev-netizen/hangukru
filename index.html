@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ХАНГУК — Корея по-русски</title>
 <meta name="description" content="Корея по-русски: новости, визы, связь, деньги, транспорт и жильё для русскоязычных в Южной Корее."><meta name="claude:search" content="Прототип русскоязычного портала о жизни в Южной Корее: новости с фильтрами по темам, афиша, инструкции по разделам (визы, деньги, связь, транспорт, жильё), места и сервисы, маршруты по стране. Милый пастельный стиль: голубое небо, сакура, тёмно-синий текст, карточки-стикеры с обводкой, круглые цветные иконки и места под иллюстрации с собачкой-талисманом. Похож на городской гид для экспатов.">
@@ -50,7 +50,7 @@ nav.top a.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-12
   <nav class="top" id="topnav">
     <a href="#news">Новости</a><a href="#afisha">Афиша</a><a href="#poleznoe">Полезное</a><a href="#mesta">Места</a><a href="#marshruty">Маршруты</a>
   </nav>
-  <a class="tg" href="https://t.me/" target="_blank" rel="noopener">Канал</a>
+  <a class="tg" href="https://t.me/" target="_blank" rel="noopener noreferrer">Канал</a>
 </div></header>
 
 <main class="w">
@@ -128,7 +128,7 @@ a.card:active,button.card:active{transform:translateY(3px);box-shadow:0 1px 0 va
   </div>
 
   <div class="widgets">
-    <a class="card" href="https://exchangevkoree.xyz" target="_blank" rel="noopener"><span class="badge" style="background:var(--green)" data-ic="mon"></span><span><span class="lbl">Обмен валюты</span><b>₽ ↔ ₩ · USDT</b><small>курс и заявка онлайн ›</small></span></a>
+    <a class="card" href="https://exchangevkoree.xyz" target="_blank" rel="noopener noreferrer"><span class="badge" style="background:var(--green)" data-ic="mon"></span><span><span class="lbl">Обмен валюты</span><b>₽ ↔ ₩ · USDT</b><small>курс и заявка онлайн ›</small></span></a>
     <div class="card"><span class="badge" style="background:var(--pink)" data-ic="cal"></span><span><span class="lbl">Выходной</span><b id="hol"></b><small id="holS"></small></span></div>
     <div class="card"><span class="badge" style="background:var(--red)" data-ic="sh"></span><span><span class="lbl">Экстренно</span><b>112 · 119</b><small>полиция · скорая</small></span></div>
     <div class="card"><span class="badge" style="background:var(--blue)" data-ic="vis"></span><span><span class="lbl">Иммиграция</span><b>1345</b><small>есть русский язык</small></span></div>
@@ -150,7 +150,7 @@ a.card:active,button.card:active{transform:translateY(3px);box-shadow:0 1px 0 va
   <div class="cta">
     <div id="ctaArt"></div>
     <div><h2>Канал и чат</h2><p>Новости выходят в канале, вопросы — в чате. Бот отвечает по базе инструкций.</p></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn y" href="https://t.me/" target="_blank" rel="noopener">Открыть канал</a><a class="btn" href="https://t.me/" target="_blank" rel="noopener">Спросить в чате</a></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn y" href="https://t.me/" target="_blank" rel="noopener noreferrer">Открыть канал</a><a class="btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">Спросить в чате</a></div>
   </div>
 </section>
 
@@ -360,6 +360,8 @@ footer .disc{border-top:1px solid #ffffff33;margin-top:28px;padding-top:18px;fon
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const NEWS_OK=/^https:\/\/([a-z0-9-]+\.)*(go\.kr|yna\.co\.kr|koreaherald\.com|heraldcorp\.com|koreajoongangdaily\.com|joongang\.co\.kr|koreatimes\.co\.kr|sbs\.co\.kr|kbs\.co\.kr|mbc\.co\.kr|sedaily\.com|khan\.co\.kr|ajupress\.com|jkn\.co\.kr|hapskorea\.com|kmib\.co\.kr|news1\.kr|hani\.co\.kr|chosun\.com|donga\.com|korea\.net|visasnews\.com)(\/|$)/i;
+const newsUrl=u=>NEWS_OK.test(u||'')?u:'';
 
 /* ===== КАРТИНКИ: когда файл готов, впишите путь, например hero:'img/hero-main.png' ===== */
 const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'',pageNews:'',pageAfisha:'',pagePoleznoe:'',pageMesta:'',pageMarshruty:'',place:''};
@@ -552,8 +554,8 @@ $('#chips').innerHTML=CATS.map(c=>`<button class="chip${c[0]===ncat?' on':''}" d
 const setCat=c=>{ncat=c;document.querySelectorAll('[data-nc]').forEach(b=>b.classList.toggle('on',b.dataset.nc===c));drawNews()};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(b)setCat(b.dataset.nc)});
 $('#ftopics').addEventListener('click',e=>{const a=e.target.closest('[data-fc]');if(a)setCat(a.dataset.fc)});
-const item=n=>{const u=safeUrl(n.url);const tag=u?'a':'div';
-  return `<${tag} class="card item"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><div class="meta"><span>${esc(dm(n.date))}${n.time?' · '+esc(n.time):''}</span><span class="c" style="background:${CATCOL[n.cat]||'var(--navy)'}">${esc(n.cat)}</span><span>Источник: ${esc(n.source)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></${tag}>`};
+const item=n=>{const u=newsUrl(n.url);const tag=u?'a':'div';
+  return `<${tag} class="card item"${u?` href="${esc(u)}" target="_blank" rel="noopener noreferrer"`:''}><div class="meta"><span>${esc(dm(n.date))}${n.time?' · '+esc(n.time):''}</span><span class="c" style="background:${CATCOL[n.cat]||'var(--navy)'}">${esc(n.cat)}</span><span>Источник: ${esc(n.source)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></${tag}>`};
 function groupDays(list){
   const out=[];let d='';
   for(const n of list){if(n.date!==d){d=n.date;const dt=pd(d);out.push(`<div class="day lbl">${d===today?'Сегодня, ':''}${dt.getDate()} ${M[dt.getMonth()]} ${dt.getFullYear()}</div>`)}out.push(item(n))}
@@ -606,7 +608,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.classL
 /* ---- статьи ---- */
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
   .replace(/\[\[([a-z0-9-]+)(?:\|(.+?))?\]\]/g,(m,id,txt)=>`<a class="in" href="#a-${id}">${txt||esc((ARTS[id]||GUIDES.find(g=>g.id===id)||{}).title||(GUIDES.find(g=>g.id===id)||{}).t||id)}</a>`)
-  .replace(/\[(.+?)\]\((https:\/\/[^\s)]+|#[a-z0-9-]+)\)/g,(m,t,u)=>u[0]==='#'?`<a class="in" href="${u}">${t}</a>`:`<a class="ext" href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  .replace(/\[(.+?)\]\((https:\/\/[^\s)]+|#[a-z0-9-]+)\)/g,(m,t,u)=>u[0]==='#'?`<a class="in" href="${u}">${t}</a>`:`<a class="ext" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
 const icoBox=t=>t==='tip'?(IMG.recommend?`<img src="${IMG.recommend}" alt="">`:ic('star',26)):ic(t==='warn'?'sh':'vis',26);
 const BLK={
   p:b=>`<p>${md(b.text)}</p>`,
@@ -618,9 +620,9 @@ const BLK={
   table:b=>`<div class="tbl"><table><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   img:b=>`<figure class="fig">${b.src&&/^img\/[\w.-]+$/.test(b.src)?`<img src="${b.src}" alt="${esc(b.alt||'')}">`:`<div class="slot">картинка<small>${esc(b.file||'')}</small></div>`}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`,
   faq:b=>`<div class="faq">${b.items.map(x=>`<details><summary>${esc(x.q)}</summary><p>${md(x.a)}</p></details>`).join('')}</div>`,
-  cta:b=>`<div class="acta"><span class="av">${IMG.recommend?`<img src="${IMG.recommend}" alt="">`:''}</span><div><b>${esc(b.title)}</b><p>${md(b.text)}</p></div>${safeUrl(b.url)?`<a class="btn y" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.btn||'Открыть')}</a>`:''}</div>`,
-  video:b=>safeUrl(b.url)?`<a class="vid" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span><small>Видео-инструкция · YouTube</small><b>${esc(b.title)}</b>${b.note?`<em>${esc(b.note)}</em>`:''}</span></a>`:'',
-  contacts:b=>`<div class="contacts">${b.items.map(x=>`<div class="card"><b>${esc(x.name)}</b><div class="v">${safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.value)}</a>`:esc(x.value)}</div><small>${esc(x.note||'')}</small></div>`).join('')}</div>`,
+  cta:b=>`<div class="acta"><span class="av">${IMG.recommend?`<img src="${IMG.recommend}" alt="">`:''}</span><div><b>${esc(b.title)}</b><p>${md(b.text)}</p></div>${safeUrl(b.url)?`<a class="btn y" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.btn||'Открыть')}</a>`:''}</div>`,
+  video:b=>safeUrl(b.url)?`<a class="vid" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span><small>Видео-инструкция · YouTube</small><b>${esc(b.title)}</b>${b.note?`<em>${esc(b.note)}</em>`:''}</span></a>`:'',
+  contacts:b=>`<div class="contacts">${b.items.map(x=>`<div class="card"><b>${esc(x.name)}</b><div class="v">${safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.value)}</a>`:esc(x.value)}</div><small>${esc(x.note||'')}</small></div>`).join('')}</div>`,
 };
 function drawArticle(id){
   const a=ARTS[id];const box=$('#artBox');
@@ -638,7 +640,7 @@ function drawArticle(id){
   ${a.facts?`<div class="facts">${a.facts.map(([k,v])=>`<div class="card"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
   <div class="art"><div class="abody">${blocks.map(b=>(BLK[b.t]||(()=>''))(b)).join('')}
   ${rel?`<h2>Читайте также</h2><div class="rel">${rel}</div>`:''}
-  ${a.sources?`<div class="srcs"><b>Источники:</b> ${a.sources.map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join(' · ')}</div>`:''}
+  ${a.sources?`<div class="srcs"><b>Источники:</b> ${a.sources.map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>`:esc(x.name)).join(' · ')}</div>`:''}
   </div>${heads.length>1?`<nav class="toc card"><b>Содержание</b>${heads.map(h=>`<a href="#a-${id}" data-to="h-${h.n}">${esc(h.text)}</a>`).join('')}</nav>`:''}</div>`;
 }
 $('#artBox').addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(t){e.preventDefault();document.getElementById(t.dataset.to)?.scrollIntoView({behavior:'smooth'})}});
