@@ -280,7 +280,7 @@ a.card:active,button.card:active{transform:translateY(3px);box-shadow:0 1px 0 va
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--pink);color:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:18px}
 .steps li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--soft)}
 .steps li:last-child::after{display:none}
-.steps li>b{display:block;font-size:19px;font-weight:900;margin:6px 0 4px}
+.steps li>b:first-child{display:block;font-size:19px;font-weight:900;margin:6px 0 4px}
 .call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 18px;box-shadow:0 3px 0 var(--line)}
 .call.tip{background:var(--yelS)}.call.warn{background:var(--pinkS)}.call.info{background:var(--blueS)}
 .call .ico{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);overflow:hidden;display:grid;place-items:center;color:#fff}
