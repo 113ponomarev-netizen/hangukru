@@ -480,7 +480,9 @@
    {
     "cap": "Всё собрали? Тогда в путь!",
     "file": "arrival-checklist.png — собачка с чемоданом и чек-листом",
-    "t": "img"
+    "t": "img",
+    "src": "img/art-arrival.jpg",
+    "alt": "Собачка с чемоданом и чек-листом в аэропорту"
    },
    {
     "kind": "tip",
@@ -1581,7 +1583,9 @@
    {
     "cap": "Аэропорт → Seoul Station → отель",
     "file": "first-steps.png — собачка с чемоданом у поезда AREX",
-    "t": "img"
+    "t": "img",
+    "src": "img/art-first-steps.jpg",
+    "alt": "Собачка садится в аэроэкспресс"
    }
   ],
   "facts": [
@@ -2293,6 +2297,12 @@
  },
  {
   "blocks": [
+   {
+    "t": "img",
+    "file": "art-k-eta",
+    "src": "img/art-k-eta.jpg",
+    "alt": "Собачка оформляет K-ETA в телефоне"
+   },
    {
     "t": "h",
     "text": "Кому нужна"

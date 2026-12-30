@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ХАНГУК — Корея по-русски</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="ХАНГУК"><meta property="og:title" content="ХАНГУК — Корея по-русски"><meta property="og:description" content="Визы, деньги, связь, жильё и новости для русскоязычных в Южной Корее."><meta property="og:url" content="https://hangukru.com/"><meta property="og:image" content="https://hangukru.com/img/og-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>ХАНГУК — Корея по-русски</title>
 <meta name="description" content="Корея по-русски: новости, визы, связь, деньги, транспорт и жильё для русскоязычных в Южной Корее."><meta name="claude:search" content="Прототип русскоязычного портала о жизни в Южной Корее: новости с фильтрами по темам, афиша, инструкции по разделам (визы, деньги, связь, транспорт, жильё), места и сервисы, маршруты по стране. Милый пастельный стиль: голубое небо, сакура, тёмно-синий текст, карточки-стикеры с обводкой, круглые цветные иконки и места под иллюстрации с собачкой-талисманом. Похож на городской гид для экспатов.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -364,7 +364,7 @@ const NEWS_OK=/^https:\/\/([a-z0-9-]+\.)*(go\.kr|yna\.co\.kr|koreaherald\.com|he
 const newsUrl=u=>NEWS_OK.test(u||'')?u:'';
 
 /* ===== КАРТИНКИ: когда файл готов, впишите путь, например hero:'img/hero-main.png' ===== */
-const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'',pageNews:'',pageAfisha:'',pagePoleznoe:'',pageMesta:'',pageMarshruty:'',place:''};
+const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'img/mascot-corner.png',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/empty.jpg',pageNews:'',pageAfisha:'',pagePoleznoe:'',pageMesta:'',pageMarshruty:'',place:''};
 const ROUTE_IMG={}; const SEC_IMG={};
 const slot=(k,label)=>IMG[k]?`<img src="${IMG[k]}" alt="" class="pa">`:`<div class="slot">картинка<small>${label||k}</small></div>`;
 
