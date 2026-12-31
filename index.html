@@ -73,7 +73,8 @@ a.top1:hover h3,a.n:hover h3,a.item:hover h3,.gd:hover b,.g.has:hover b{text-dec
 .gd img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px}
 .gd b{display:block;font-size:20px;line-height:1.3}.gd small{font-size:16px;color:var(--mute)}
 .se{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px}
-.sec{border:0;border-top:1px solid var(--hair);background:none;text-align:left;padding:12px 0 16px}
+.sec{border:0;border-top:1px solid var(--hair);background:none;text-align:left;padding:16px 0;display:flex;gap:14px;align-items:center}
+.sp{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--sky)}.sec .sp.ko{margin:0;font-size:20px}
 .sec b{font-size:18px}.sec .ko{margin-left:8px;font-size:15px}.sec small{display:block;font-size:14px;color:var(--mute)}.sec:hover b{color:var(--rose)}
 .cta{margin:80px calc(50% - 50vw) 0;background:var(--petal)}
 .cta .w{display:grid;grid-template-columns:220px 1fr auto;gap:40px;align-items:center}
@@ -101,7 +102,7 @@ a.top1:hover h3,a.n:hover h3,a.item:hover h3,.gd:hover b,.g.has:hover b{text-dec
 .side button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;text-align:left}
 .side button:hover{background:var(--sky)}.side button.on{background:var(--btn);color:var(--btnt);font-weight:500}.side button.on .ko{color:inherit}
 .side .ko{font-size:15px}
-.glist h2{font-size:32px}.glist>p{margin:4px 0 20px;color:var(--mute)}
+.glist h2{font-size:32px}.gh{display:flex;gap:20px;align-items:center;margin-bottom:20px}.gh .sp{width:112px;height:112px;border-radius:16px}.gh .sp.ko{font-size:28px}.gh p{margin:4px 0 0;color:var(--mute)}
 .g{display:grid;grid-template-columns:144px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--hair)}
 .g img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .g b{display:block;font-size:18px;line-height:1.3}.g small{font-size:14px;color:var(--mute)}
@@ -183,7 +184,9 @@ footer p{margin:8px 0 0;max-width:30em;opacity:.85}.disc{margin-top:32px;padding
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* широкие картинки: собачка остаётся в кадре */
-.pa.pageMesta{object-position:5% 50%}.pa.pagePoleznoe{object-position:47% 50%}
+.pa.pageMesta,.pa.pageMarshruty{object-position:5% 50%}
+.sec .sp.ko+span .ko{display:none}
+@media(max-width:560px){.sec{flex-direction:column;align-items:flex-start;gap:8px}.gh .sp{width:88px;height:88px}}.pa.pagePoleznoe{object-position:47% 50%}
 </style>
 </head>
 <body>
@@ -302,8 +305,8 @@ const NEWS_OK=/^https:\/\/([a-z0-9-]+\.)*(go\.kr|yna\.co\.kr|koreaherald\.com|he
 const newsUrl=u=>NEWS_OK.test(u||'')?u:'';
 
 /* ===== КАРТИНКИ: когда файл готов, впишите путь, например hero:'img/hero-main.png' ===== */
-const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'img/w/mascot-corner.webp',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/w/empty.webp',pageNews:'img/w/page-news.webp',pageAfisha:'img/w/page-afisha.webp',pagePoleznoe:'img/w/page-poleznoe.webp',pageMesta:'img/w/page-mesta.webp',pageMarshruty:'img/w/art-intercity-bus-s.webp',place:''};
-const ROUTE_IMG={}; const SEC_IMG={};
+const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'img/w/mascot-corner.webp',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/w/empty.webp',pageNews:'img/w/page-news.webp',pageAfisha:'img/w/page-afisha.webp',pagePoleznoe:'img/w/page-poleznoe.webp',pageMesta:'img/w/page-mesta.webp',pageMarshruty:'img/w/page-marshruty.webp',place:''};
+const ROUTE_IMG={}; const SEC_IMG=Object.fromEntries(['vizy','dokumenty','dengi','svyaz','transport','zhilyo','zdorovye','bezopasnost'].map(k=>[k,`img/w/sec-${k}.webp`]));
 /* лёгкие копии картинок лежат в img/w: -t миниатюра, -s средняя, без метки крупная. Новой картинки в списке нет — берётся сам файл */
 const LIGHT=new Set(["art-apps","art-arc","art-arrival","art-bank-account","art-bank-arc","art-border-refusal","art-daiso","art-f4","art-first-steps","art-hikorea-booking","art-home-internet","art-intercity-bus","art-jjimjilbang","art-k-eta","art-keta-refusal","art-konbini","art-leave-with-arc","art-parcel","art-remittance","art-sim","art-stay","art-tmoney","art-wage","art-wowpass"]);
 const light=(s,z='')=>{const m=/^img\/(art-[\w-]+)\.jpg$/.exec(s||'');return m&&LIGHT.has(m[1])?`img/w/${m[1]}${z}.webp`:s};
@@ -418,7 +421,8 @@ $('#corner button').addEventListener('click',()=>{$('#corner').remove();try{loca
 const emptyBox=msg=>`<div class="empty">${IMG.empty?`<img src="${IMG.empty}" alt="">`:''}<span>${msg}</span></div>`;
 
 /* ---- разделы ---- */
-const secBtn=s=>`<button class="sec" data-sec="${s.id}"><b>${s.t}</b>${ko(s.id)}<small>${s.s}</small></button>`;
+const secPic=s=>SEC_IMG[s.id]?`<img class="sp" src="${SEC_IMG[s.id]}" alt="" width="320" height="320" loading="lazy">`:`<span class="sp ko" lang="ko">${KO[s.id]||''}</span>`;
+const secBtn=s=>`<button class="sec" data-sec="${s.id}">${secPic(s)}<span><b>${s.t}</b>${ko(s.id)}<small>${s.s}</small></span></button>`;
 $('#homeSecs').innerHTML=SECS.map(secBtn).join('');
 
 /* ---- места ---- */
@@ -464,7 +468,7 @@ function drawGuide(){
   const planned=GUIDES.filter(g=>g.sec===cur);
   const extra=Object.values(ARTS).filter(a=>a.sec===cur&&!planned.some(g=>g.id===a.id)).map(a=>({t:a.title,tag:a.tag||s.t,id:a.id}));
   const list=[...planned,...extra].map(g=>({...g,a:ARTS[g.id]})).sort((x,y)=>(y.a?1:0)-(x.a?1:0));
-  $('#glist').innerHTML=`<h2>${s.t}</h2><p>${s.s}</p>`+list.map(g=>{
+  $('#glist').innerHTML=`<div class="gh">${secPic(s)}<div><h2>${s.t}</h2><p>${s.s}</p></div></div>`+list.map(g=>{
     if(!g.a)return `<div class="g no soon"><span><b>${esc(g.t)}</b><small>Скоро</small></span></div>`;
     const im=artImg(g.a);
     return `<a class="g has${im?'':' no'}" href="#a-${g.id}">${im?`<img src="${light(im,'-t')}" alt="" loading="lazy">`:''}<span><b>${esc(g.a.title)}</b><small>Обновлено ${esc(dm(g.a.updated))}</small></span></a>`}).join('');
