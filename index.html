@@ -592,7 +592,7 @@ const VIEWS=[['home','Сегодня','star'],['news','Новости','news'],[
 $('#bnav').innerHTML=VIEWS.filter(v=>v[0]!=='marshruty').map(v=>`<a href="#${v[0]}">${ic(v[2],22)}${v[1]}</a>`).join('');
 document.querySelectorAll('.crumbs').forEach(c=>{const v=VIEWS.find(x=>'v-'+x[0]===c.closest('.view').id);c.innerHTML=`<a class="back" href="#home">← Главная</a><span class="path"><a href="#home">Главная</a> / ${v[1]}</span>`});
 /* файл с картами грузится только на странице маршрута */
-const openRoute=id=>{const b=$('#rtBox'),go=()=>{if(location.hash==='#r-'+id)drawRoute(id,b,md)};if(window.drawRoute)return go();b.innerHTML=emptyBox('Загружаю…');let s=$('#rtJs');if(!s){s=document.createElement('script');s.id='rtJs';s.src='js/routes.js?v=2';document.head.append(s)}s.addEventListener('load',go);s.addEventListener('error',()=>{s.remove();b.innerHTML=emptyBox('Не получилось загрузить маршрут. Обновите страницу.')})};
+const openRoute=id=>{const b=$('#rtBox'),go=()=>{if(location.hash==='#r-'+id)drawRoute(id,b,md)};if(window.drawRoute)return go();b.innerHTML=emptyBox('Загружаю…');let s=$('#rtJs');if(!s){s=document.createElement('script');s.id='rtJs';s.src='js/routes.js?v=3';document.head.append(s)}s.addEventListener('load',go);s.addEventListener('error',()=>{s.remove();b.innerHTML=emptyBox('Не получилось загрузить маршрут. Обновите страницу.')})};
 function route(){
   const h=(location.hash||'#home').slice(1);
   document.body.classList.toggle('homeon',!/^[ar]-/.test(h)&&(h==='home'||!VIEWS.some(x=>x[0]===h)));
