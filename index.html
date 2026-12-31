@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ХАНГУК"><meta property="og:title" content="ХАНГУК — Корея по-русски"><meta property="og:description" content="Визы, деньги, связь, жильё и новости для русскоязычных в Южной Корее."><meta property="og:url" content="https://hangukru.com/"><meta property="og:image" content="https://hangukru.com/img/og-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>ХАНГУК — Корея по-русски</title>
 <meta name="description" content="Корея по-русски: новости, визы, связь, деньги, транспорт и жильё для русскоязычных в Южной Корее."><meta name="claude:search" content="Русскоязычный портал о жизни в Южной Корее: новости с фильтрами по темам, афиша, пошаговые инструкции (визы, деньги, связь, транспорт, жильё), места и сервисы, маршруты по стране. Большая сцена с собачкой в ханбоке на фоне Сеула, спокойная вёрстка с тонкими линиями, корейские подписи разделов. Похож на городской гид для экспатов.">
+<script>/* картинка открытой страницы начинает грузиться первой */
+var RJS='js/routes.js?v=5';{const h=location.hash.slice(1),r=/^r-([a-z]+)$/.exec(h),p=(f,m)=>{const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.href='img/w/'+f+'.avif';l.fetchPriority='high';if(m)l.media=m;document.head.append(l)};
+if(r){p('route-'+r[1],'(max-width:600px)');p('route-'+r[1]+'-l','(min-width:600.02px)')}else if(['news','afisha','poleznoe','mesta','marshruty'].includes(h))p('page-'+h);else if(!/^a-/.test(h)){p('hero-wide-s','(max-width:960px)');p('hero-wide','(min-width:960.02px)')}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +20,9 @@ h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0;text-wr
 b{font-weight:500}
 .w{max-width:1240px;margin:0 auto;padding:0 24px}
 .view{display:none}.view.on{display:block}
+picture{display:contents}source{display:none}.gd img,.g img,.corner img,.cta img{height:auto}
+.swb{position:fixed;top:50%;z-index:40;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--bg),var(--shadow);pointer-events:none;visibility:hidden}.swb.go{background:var(--btn);color:var(--btnt)}
+@media(pointer:coarse){html{overscroll-behavior-x:none}}
 .ko{font-family:"Gowun Dodum",sans-serif;font-weight:400;letter-spacing:0;color:var(--rose)}
 .k{font-size:14px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
@@ -203,7 +209,7 @@ footer p{margin:8px 0 0;max-width:30em;opacity:.85}.disc{margin-top:32px;padding
 <!-- ============ HOME ============ -->
 <section class="view" id="v-home">
   <div class="hero">
-    <picture><source media="(max-width:960px)" srcset="img/w/hero-wide-s.webp"><img src="img/w/hero-wide.webp" width="1730" height="909" fetchpriority="high" alt="Собачка в ханбоке с чемоданом машет на фоне Сеула"></picture>
+    <picture><source media="(max-width:960px)" type="image/avif" srcset="img/w/hero-wide-s.avif"><source type="image/avif" srcset="img/w/hero-wide.avif"><source media="(max-width:960px)" srcset="img/w/hero-wide-s.webp"><img src="img/w/hero-wide.webp" width="1730" height="909" loading="lazy" fetchpriority="high" style="background:center/cover url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAgABABoJagCdAB1gAXwAP6YCXuns0cdsjwNKUs/57PCYQUzfqluT5HpN0iju5dbfRPXpECpGm5QPJCw7AAA)" alt="Собачка в ханбоке с чемоданом машет на фоне Сеула"></picture>
     <div class="t"><div class="w"><div class="in">
       <h1>Жизнь в Корее по-русски</h1>
       <p>Новости за день и пошаговые инструкции: визы, деньги, связь, жильё</p>
@@ -228,13 +234,13 @@ footer p{margin:8px 0 0;max-width:30em;opacity:.85}.disc{margin-top:32px;padding
   <div class="sample">Карточки мест — образцы, замените на своих партнёров</div>
   <div class="sechead"><h2>Полезное</h2><span class="ko" lang="ko">생활</span><a href="#poleznoe">Все инструкции</a></div>
   <div class="gs">
-    <a class="gd" href="#a-arc"><img src="img/w/art-arc-s.webp" alt="" loading="lazy"><b>Карта иностранца ARC</b><small>Документы</small></a>
-    <a class="gd" href="#a-sim"><img src="img/w/art-sim-s.webp" alt="" loading="lazy"><b>Где купить сим-карту</b><small>Связь</small></a>
-    <a class="gd" href="#a-tmoney"><img src="img/w/art-tmoney-s.webp" alt="" loading="lazy"><b>Проездная карта T-money</b><small>Транспорт</small></a>
+    <a class="gd" href="#a-arc"><picture><source type="image/avif" srcset="img/w/art-arc-s.avif"><img src="img/w/art-arc-s.webp" alt="" width="760" height="428" loading="lazy" style="background:center/cover url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAkABABoJbACdAD8vZbATOAA/pCSEff799YoCkaCeRtjCROsVUoOmjoPLLdwpFhxNZ8b8z4DcBCFLyB4dEYzM3ciBGgg+hXjDhIAAAA=)"></picture><b>Карта иностранца ARC</b><small>Документы</small></a>
+    <a class="gd" href="#a-sim"><picture><source type="image/avif" srcset="img/w/art-sim-s.avif"><img src="img/w/art-sim-s.webp" alt="" width="760" height="428" loading="lazy" style="background:center/cover url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAkABABoJbACdADpNP2k5AAA/pExUoSOHK4/WWNexDFHldHisn2tiiyKvxa8DDFYWF6d2MKaVjPOnK/Gwz7QsRuCFgdu0jXXwEVXJGX/I2ho3FYAAAAA)"></picture><b>Где купить сим-карту</b><small>Связь</small></a>
+    <a class="gd" href="#a-tmoney"><picture><source type="image/avif" srcset="img/w/art-tmoney-s.avif"><img src="img/w/art-tmoney-s.webp" alt="" width="760" height="428" loading="lazy" style="background:center/cover url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAkABABoJbACdAEKI0bNKAAA/lXgd+c/cJZ550GSt4IF56Tk2hqntaWdS0yVOWvycJO2lfy6JEPUBGgyZYAju+3AgOX9Ogb+8EtgQAAAAA==)"></picture><b>Проездная карта T-money</b><small>Транспорт</small></a>
   </div>
   <div class="se" id="homeSecs"></div>
   <div class="cta"><div class="w">
-    <img src="img/w/mascot-corner.webp" alt="" loading="lazy">
+    <picture><source type="image/avif" srcset="img/w/mascot-corner.avif"><img src="img/w/mascot-corner.webp" alt="" width="300" height="330" loading="lazy"></picture>
     <div><h2>Канал и чат</h2><p>Новости выходят в канале, вопросы задают в чате. Бот отвечает по базе инструкций.</p></div>
     <div class="bs"><a class="btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">Открыть канал</a><a class="btn s" href="https://t.me/" target="_blank" rel="noopener noreferrer">Спросить в чате</a></div>
   </div></div>
@@ -306,12 +312,16 @@ const NEWS_OK=/^https:\/\/([a-z0-9-]+\.)*(go\.kr|yna\.co\.kr|koreaherald\.com|he
 const newsUrl=u=>NEWS_OK.test(u||'')?u:'';
 
 /* ===== КАРТИНКИ: когда файл готов, впишите путь, например hero:'img/hero-main.png' ===== */
-const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'img/w/mascot-corner.webp',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/w/empty.webp',pageNews:'img/w/page-news.webp',pageAfisha:'img/w/page-afisha.webp',pagePoleznoe:'img/w/page-poleznoe.webp',pageMesta:'img/w/page-mesta.webp',pageMarshruty:'img/w/page-marshruty.webp',place:'img/w/place-default.webp'};
+const IMG={logo:'img/w/logo.webp',hero:'img/hero-main.jpg',corner:'img/w/mascot-corner.webp',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/w/empty.webp',pageNews:'img/w/page-news.webp',pageAfisha:'img/w/page-afisha.webp',pagePoleznoe:'img/w/page-poleznoe.webp',pageMesta:'img/w/page-mesta.webp',pageMarshruty:'img/w/page-marshruty.webp',place:'img/w/place-default.webp'};
 const ROUTE_IMG=Object.fromEntries(['seoul','dmz','suwon','seorak','jeonju','gyeongju','busan','jeju','udo'].map(k=>['route-'+k,`img/w/route-${k}.webp`])); const SEC_IMG=Object.fromEntries(['vizy','dokumenty','dengi','svyaz','transport','zhilyo','zdorovye','bezopasnost','rabota','eda','semya'].map(k=>[k,`img/w/sec-${k}.webp`]));
 /* лёгкие копии картинок лежат в img/w: -t миниатюра, -s средняя, без метки крупная. Новой картинки в списке нет — берётся сам файл */
 const LIGHT=new Set(["art-apps","art-arc","art-arrival","art-bank-account","art-bank-arc","art-border-refusal","art-daiso","art-f4","art-first-steps","art-hikorea-booking","art-home-internet","art-intercity-bus","art-jjimjilbang","art-k-eta","art-keta-refusal","art-konbini","art-leave-with-arc","art-parcel","art-remittance","art-sim","art-stay","art-tmoney","art-wage","art-wowpass"]);
 const light=(s,z='')=>{const m=/^img\/(art-[\w-]+)\.jpg$/.exec(s||'');return m&&LIGHT.has(m[1])?`img/w/${m[1]}${z}.webp`:s};
-const slot=k=>IMG[k]?`<img src="${IMG[k]}" alt="" class="pa ${k}" loading="lazy">`:'';
+/* LQ — крошечные размытые копии: видны сразу, пока грузится настоящая. pic: сначала лёгкий avif, для старых телефонов webp. Рядом с каждым webp в img/w обязан лежать avif с тем же именем */
+const LQ0='UklGR',LQ={"art-apps":"mQAAABXRUJQVlA4IFgAAACwAQCdASoQAAkABABoJbACdAB3E94AAP6Q8nB/XXTCKnXyLYO3fsg9nYGpMefYCnalmCgk3Tt9+63csAf/IBbAEoMP/sSWYg/atVpVrAgsbOEUmourgAAA","art-arc":"mAAAABXRUJQVlA4IFQAAADwAQCdASoQAAkABABoJbACdAD8vZbATOAA/pCSEff799YoCkaCeRtjCROsVUoOmjoPLLdwpFhxNZ8b8z4DcBCFLyB4dEYzM3ciBGgg+hXjDhIAAAA=","art-arrival":"loAAABXRUJQVlA4IE4AAAAQAgCdASoQAAkABABoJaACdAEUUsk6tyLAAP5kuYDGyLBG2re1Bp0ejITR0nXAPhTlhb/7MioqlBvGu0o0gUzrQBE2ozHyy4A/KGpwAAA=","art-bank-account":"mwAAABXRUJQVlA4IGAAAADQAQCdASoQAAkABABoJbACdAC860yYAAD+luKpSKcn4XU+RhlVQk4+vSI4KE4SqXXrpkWHETf3ugQi6vOskOu96jamJc6MbcPoEY9tO3zGFErnncVhkDtJAZr517K8QAA=","art-bank-arc":"moAAABXRUJQVlA4IF4AAAAwAgCdASoQAAkABABoJbACdAYtLoBUK2yXwAD+r4wrRVdTjh7rjZDkEmME07UlfjuuV/9F8Rr37usIwKPX+lmC6AHY9xgBALbfTqImuYRR2J6MYn6lDcbFEVXbsAAA","art-border-refusal":"mwAAABXRUJQVlA4IGAAAAAwAgCdASoQAAkABABoJbACdAYu5q6bYYE2gAD9+GxSs4goOCLDmfe/zDZNSVF7efbce3ZzB9GgSSZV8e5ztRsmZ9n4dxFx6LtoLqrLAIVxVKQV/eUY/aCMD6O4/VwAAAA=","art-daiso":"mQAAABXRUJQVlA4IFgAAADQAQCdASoQAAkABABoJbACdADdmY2dAAD+l9zFTVE5dlzYo08bA3hx5mm7TVAd6J4EqmjXxN/akGBan1/rx4//AhwGo5AakJip4eb9TqMS18Oy6G7vSwAA","art-f4":"mgAAABXRUJQVlA4IFwAAABQAgCdASoQAAkABABoJbACdAYstwVrO56leMAA/pAybmcum5tyPuw8DLL5m3+l1Gk1xpBtWBxUDzgIWLJ/H2ut+O/ZASqCcAVAkw42AVO2+wSJsiYkRW/cBmAAAA==","art-first-steps":"moAAABXRUJQVlA4IF4AAADwAQCdASoQAAkABABoJZACdAC9zc+GtQAA/lrPDQxqPEp/MfRXkfrPiba9fSwfWiucXzDIFX5ig5zKhnhhIgQo/LPrYZGj07BTWb9EPMHAyAD+PHxU+nDR2WmO4UAA","art-hikorea-booking":"mAAAABXRUJQVlA4IFQAAADQAQCdASoQAAkABABoJbACdEf/gJqogAD+jdDlti0A8JjlTrOl0ql/t0xNcDm3oxYJTmhnn+bb+928788JRmkhpwQmQQW/5cG4ts79CvsWErpQAAA=","art-home-internet":"l4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAkABABoJbACdAEQUMT4Yr/fwAD+x1RSp+SEmMSJROmuIrenvARRRvIqnxxU1/aTbD3CNNWb/T1cCn3aCECPrjM94k36HRBuAAAA","art-intercity-bus":"mIAAABXRUJQVlA4IFYAAACwAQCdASoQAAkABABoJbACdABzcr0AAOHc1nspxou5cSYBEi1+AljvHapvSNhROzwdafnaJhrPZlGhS81vnWT63A2vKIARB0At3iklEj1MJJ5f4oWAAA==","art-jjimjilbang":"mYAAABXRUJQVlA4IFoAAADwAQCdASoQAAkABABoJbACdAEVnBmfgAAA/gSRL4Aio4cr3cbTztVU+WH91QspYOd5geOmGZjT+feq/9jNxl1KZufMTb5054cAfbJKo7oY9NpF8NSVdzAAAAA=","art-k-eta":"mYAAABXRUJQVlA4IFoAAADQAQCdASoQAAkABABoJbACdADv15iLYAD+sY3wqrCWnL3289Ez9RptBCSdKzrPp00l/WZA2aw+/5I+50SwjnkgL9dn7VYqPstesPIAUTDTnV4i7PswMwAAAAA=","art-keta-refusal":"mgAAABXRUJQVlA4IFwAAADwAQCdASoQAAkABABoJYgCdAEJ0qqcc/AA/rXkB++3t9eJZEZIupNWHpr6fWFsRmXZGkddXwbTY1NMG9JdvNTPM9QIzwWMIwlu5xTVY14x7h4c4PfM8eEwNWwAAA==","art-konbini":"mYAAABXRUJQVlA4IFoAAACQAQCdASoQAAkABABoJbACdABV8gAA/pEMJjBjfWwtLBLSCCFcmhG/J13hVLjRQYBdVtY/AhUvI8MZkMIXOjPMNA8TCrKgABUDHjtnQMIETG/akN0c0lgAAAA=","art-leave-with-arc":"l4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAkABABoJbACdH8AE2yNXSsAAPxoMLs1pQORQ5yHBxidEyGtnkdyM08BL3IjyHCph/CDmvNs3ZgoxJgUurWqVYPPbT+9Oqo3XIAA","art-parcel":"mgAAABXRUJQVlA4IFwAAADQAQCdASoQAAkABABoJbACdAEKNSXtgAD+sBa9aoRcspiZVNzG2jNaCyjEwdQ5MpStoAW4/+8L6ZEQEBtY8XL9sQIuaJfHyyaIZIISth6fsnvZlZWjps2aPtwAAA==","art-remittance":"mYAAABXRUJQVlA4IFoAAAAwAgCdASoQAAkABABoJbACdEf/ggUIrYoSIAD+ZlVUInSBEXy1uTiQ/S73aonWRLO5x12hXMGjFvsX3gqlB9Aos0Jp1zBcccwS84nptWVYOyk1h3gcy5sAAAA=","art-sim":"moAAABXRUJQVlA4IF4AAADwAQCdASoQAAkABABoJbACdADpNP2k5AAA/pExUoSOHK4/WWNexDFHldHisn2tiiyKvxa8DDFYWF6d2MKaVjPOnK/Gwz7QsRuCFgdu0jXXwEVXJGX/I2ho3FYAAAAA","art-stay":"mQAAABXRUJQVlA4IFgAAACwAQCdASoQAAkABABoJbACdADWhDvgAP6yE48J3p+p1icK2ZD8CbylxLC96TWccyPLNQ9l9wbV0W6uY8Gqo4KkRTgnooQsxOPmzuj68la8EdSLpTJN/uAA","art-tmoney":"mIAAABXRUJQVlA4IFYAAADwAQCdASoQAAkABABoJbACdAEKI0bNKAAA/lXgd+c/cJZ550GSt4IF56Tk2hqntaWdS0yVOWvycJO2lfy6JEPUBGgyZYAju+3AgOX9Ogb+8EtgQAAAAA==","art-wage":"mQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAkABABoJbACdAYsZdyu494FYAD+ZNQGh2Ov8FEUdCwudf0rJTJukaoSsXfU7Y7s7TR6ywpWbKpRo8k5Gvh7X3ceQSF2zx324EGrjomXqAAA","art-wowpass":"mwAAABXRUJQVlA4IGAAAADwAQCdASoQAAkABABoJbACdH8AEMWwIgAA/OpCysv9AKwPbCdOqxdFKadA7A7XrV29S0rbU5GaH8FxxvdRhOp8phSJdsWwEvtfVbeW9NyJ8ww8gexJZS4T7L8XNR3+4AA=","hero-wide":"lIAAABXRUJQVlA4IEYAAACwAQCdASoQAAgABABoJagCdAB1gAXwAP6YCXuns0cdsjwNKUs/57PCYQUzfqluT5HpN0iju5dbfRPXpECpGm5QPJCw7AAA","page-afisha":"moAAABXRUJQVlA4IF4AAAAwAgCdASoQAAkABABoJbACdAYsjnlBV648QAD+ZB7gXQ6ppY4JwZ87/uAoIKtPphgreEGxXynsRCGIOCsB68TTqmdx2A+TwNl1au5jwhw/IEmokJBp/JwRNhlAAAAA","page-marshruty":"kQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJagCdACCOuwA/dvNRpMpiwg87xCwhdFtUdCpWe1PjO1o87b8yV1+vB8AAA==","page-mesta":"lIAAABXRUJQVlA4IEYAAACwAQCdASoQAAUABABoJbACdADW2H5AAP61ZHVZDgHYCvja2Pd7iTOuAaJYEDh9tfAXVYCI4U3OJUfvTK/wBImtrF3AAAAA","page-news":"mAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABABoJbACdACEntCgAP6YCtH7kOJJuP2LArO6LAc9V5Ka0Ag5F1vpe8zDsoJEgHkyERffSevDp4PRxHMName/fIr/t/foxRfZAAA=","page-poleznoe":"koAAABXRUJQVlA4ID4AAADQAQCdASoQAAUABABoJbACdAEXDyqDAAD+WHO4Dwa9kcEJfG/+KMWtRlEHdQEDyWvkDtXz47zJdpsgRKgAAA==","place-default":"owAAABXRUJQVlA4IIAAAACQAgCdASoQABAABABoJbACdDBUEaCEA1eTio2GoAD+VcRXeLjvbny0ohGXbT7MhkduYhr08v5La4NJWH9O4I0vaEWw3YV/zcJGDHDWSMjIYfdLtIOvao2l6ZXlTe9oao+g3G4MzPZDf3gZORE2j+48CrbME6or0ecW6G85nYAAAA==","route-busan":"m4AAABXRUJQVlA4IGIAAADQAQCdASoQAAwABABoJbACdAYuu9B6UAD91T1uqUQV0b6nW4Scd6NHRHXnrzJxbk1xV8iC1P/2bU3F8Zx8TlKAvetWkt4Wm6pQzYZKn6ohmIF+rjcyc7fNW3vSbfnW71AAAA==","route-dmz":"nQAAABXRUJQVlA4IGgAAADwAQCdASoQAAwABABoJbACdADsYAPGMAAA/lf0loqPDVOxlc5EaP/rmy7q6JoyWRox5bnDjdwun3aeL9Zicil7GjLyNxwoZ59ZtQH4TdRVyP9RRkDKhuBjtpQe0edjarsci8PndDAAAA==","route-gyeongju":"nAAAABXRUJQVlA4IGQAAABQAgCdASoQAAwABABoJbACdH8AFN6U4vpn2gAA/leKqTOPF2QrA5aTy+WHAe93DfxV8nG+dK32h5NroJXAcZobCVIgMginKAu+FlrBvjf0wmH/NpkprNXTEJI1eVVlrMUiDUAA","route-jeju":"nIAAABXRUJQVlA4IGYAAACwAQCdASoQAAwABABoJbACdADxufWAAP5U9UNl4CULV0AXkXd0f8N1kwr7RwxI6yRPTNuLLfOADvZokaLm3DpfADAdhm0kHi2Jq5aUTXkjpEXyRtfCozvW+Z3LRoaXrl/DqsENAAA=","route-jeonju":"nIAAABXRUJQVlA4IGYAAADwAQCdASoQAAwABABoJbACdAD1mblhAAAA/OxsVb9vLO0C0krVZvMSP+GBqoykszKdLop6V21ChmOR8qyFlN/HfqjM6sXYTIISuCyOFqYYXdUHaeXa9XUYgqrYtV/lww28FzQhEAA=","route-seorak":"nYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAwABABoJbACdAYvNwUrzb69IAD92lgnRmmowWMNSFQvxqggVI+ZjK7krrLED8/5agFWvgiYcmaW9EPB0iIKaYIIycaXaY+aX6Sw8dcuKlpV1UPCWVVW7YdjRThNYutN4AAA","route-seoul":"moAAABXRUJQVlA4IF4AAADwAQCdASoQAAwABABoJbACdACheiHhAIAA/gM8wfq9VTjAwwYg4Y+XlSLCwUFvcZyyjeY9Mco8zMCQubKZB600eCiVf3VTRvzhrfMTp9Y2l3w8s04OwEm4FlcC9PAA","route-suwon":"nAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAwABABoJbACdAYvNVA6KfDIAP5VQRrozbZVFrqC3qtrUxPFJVioaM2SXlkJtInut+fIcXSoVYAtbAAD9s5iWGFMZyIdUQ0tjbktPLtcfic16b3ptMGa1i8/eIAA","route-udo":"nIAAABXRUJQVlA4IGYAAADQAQCdASoQAAwABABoJbACdAYwxhMi0AD81DkwpsqHizflkEVnhOfHReEdeZ8a5uQ+yXT2j16lTXQEcM9HV2XxUCzLbApH8g7agi2l3vCPe2PHlRBMRpy8MDfq8Hbc2QQDCoeAAAA=","sec-bezopasnost":"ogAAABXRUJQVlA4IHwAAAAQAgCdASoQABAABABoJbACdAYuRncyAwUAAP3VFsE3sXhMQ+OsGXiC0/SObh9Pyk9Kba5qNQD9M0fMcM/3A2VOLCFzipEPafiiDOscqRmO5MjncKFWGVR3DEYVZoMa53NZI22PlNLc3YOeHe2ZACD6Ecw+1pnSDDmCKAAA","sec-dengi":"oIAAABXRUJQVlA4IHYAAAAwAgCdASoQABAABABoJbACdDiK942BdN5PyAD+w6BdJKFeLfAXlPMXyqgQXAFgaNIJqWj8gE0eOQji7kRE5N7v4wc5hPym1XeyOP3K+nVcIbkNCQgW1RqReJqImwi5ceNN4dfyb7rUUwZ54OeZM+MenuA3AAAA","sec-dokumenty":"oQAAABXRUJQVlA4IHgAAADwAQCdASoQABAABABoJbACdDiAAM5gzIAA/rVC8ytiCF9HmkeX0bGU8C+VxdKb1wg42BGzofqv+2aX99fLcFNQ7OmtHzDJZQ+5fQGTU0RUmHDw3OutcZ0JU3PquXJJ4giKTk4DFjukKtxSXqPPPf8kDbhRxMgAAAA=","sec-eda":"owAAABXRUJQVlA4IIAAAACQAgCdASoQABAABABoJbACdH8D2VSIoFRoIacSAAD91NVk51FVuUUm9NC4a/odKxUO7OOOk9olnW1lxjQu83k5/n00WLn9dIdG20M2+mSoga0aLtKnBmiZwZCjVv+hOY7c0niS4+c/KOsU1wfyEDLwTTbIy/Wj7uJ/MJYdqrigAA==","sec-rabota":"pIAAABXRUJQVlA4IIYAAACwAgCdASoQABAABABoJbACdH8D2UP/QRSxdERjmgAA/o1vd5rdE3SIcQ9bi3fBIVm+9TJ+LeQsDbHUFhRer6jSXtabo0AfDVGpvby2GfWkmzeUMc69CbTG2BCTBXT6vnB03b+qGvlf6yhXRkepY7VNrI5xzSuEI5pc8VczJT9W3Z8XEwAAAA==","sec-semya":"pgAAABXRUJQVlA4IIwAAABwAgCdASoQABAABABoJbACdAYq/y3jwpGUDD1gAPz2jci2N9fc3GYW1PXmoUGxdci8C9wQD4lXpGScgTuJRvK4GfzNTW5w6/dypB34Gzx312h7cT9eVrOeCuiEp1SUF4vGZ6+mWE4mDzDBPWzEHbQUg9JAt84i9hEDD9iDevTNcGN516C3Mu6WOAAAAA==","sec-svyaz":"ooAAABXRUJQVlA4IH4AAABQAgCdASoQABAABABoJbACdAYwdwn4xXQqojAA/OLU+izKH/uYYsEsrT5CkkAxIcE8jlk+sakLqMxThdx9v/sAtWTPyRhTNftgKdKddG2+Cc+TxXTsHQSHjCUwbXJ0wbWLX2qhCus83jzucfuhzXJAok2vDzMI8E6xuctGQAA=","sec-transport":"oQAAABXRUJQVlA4IHgAAACQAgCdASoQABAABABoJbACdG1/iisFVNJBARwwAAD+r3JHS1417gHoeNZqdhR7oqYJ91LXD8s5S5b/2C0h+IUSCKFdwwcsLkcvGPQ587sG8up6Pfk59ZBGpLnyOepYVTLIALGwj80l1ffM13j7mmA1ZWVuQu66AAA=","sec-vizy":"oYAAABXRUJQVlA4IHoAAAAwAgCdASoQABAABABoJbACdADdtGhklibFAAD+1tiNI8cYwDLWcGNoAcl8KqgVLXjbOBWodSPLEUh7ZZNBKJZmTG+psDImEWScovGm8mhEt+gCLO1ovan1ZJrizpdQpXa9TnJVsSmPc6/EK7tMDMge5q4EDZXpt4wAAA==","sec-zdorovye":"oQAAABXRUJQVlA4IHgAAACQAgCdASoQABAABABoJbACdEf/2SORFpdFiKnmZgD+rsYjQQ8Z5OIIEcYbA8MZbmvmvS0QqasZMKgcFK90QnkhDIt7gU/k/WBuOU49NyN1pMgr9vicCm55KJ3u9dGKF2QCJk+W/8sDWZh3O2/h+rvggOvJixAAAAA=","sec-zhilyo":"oAAAABXRUJQVlA4IHQAAAAQAgCdASoQABAABABoJbACdDiABypX2TAAAP6xjkNeGj27bQyoOMRPAIZqi/cjnAVZr12IicLOTzg0lOQQAxz2VN9fZAGZPFHVsBAmMRm89bd9O1rZHAPQ2/SJ9hErQbsoqiI7hfW5rmhzydLbfPvxl32gAA=="};
+const pic=(s,at='',o={})=>{const m=/^img\/w\/([\w-]+)\.webp$/.exec(s||'');if(!m)return `<img src="${s}" ${at}>`;const n=m[1],l=LQ[n.replace(/-[stl]$/,'')],set=x=>o.set?` srcset="${o.set.map(([f,w])=>`img/w/${f}.${x} ${w}w`).join(', ')}" sizes="${o.sizes}"`:'',sm=o.small?`<source media="(max-width:600px)" type="image/avif" srcset="img/w/${o.small}.avif"><source media="(max-width:600px)" srcset="img/w/${o.small}.webp">`:'';
+  return `<picture>${sm}<source type="image/avif"${set('avif')||` srcset="img/w/${n}.avif"`}><img src="${s}"${set('webp')} ${at}${l?` style="background:center/cover url(data:image/webp;base64,${LQ0+l})"`:''}></picture>`};
+const slot=k=>IMG[k]?pic(IMG[k],`alt="" class="pa ${k}" loading="lazy" fetchpriority="high"`):'';
 
 /* ---- иконки (белые на цветном круге) ---- */
 const P={
@@ -413,22 +423,22 @@ $('#hol').textContent=dm(nh[0]);$('#holS').textContent='Ближайший вы�
 
 
 /* ---- картинки-заглушки ---- */
-$('#logoAva').innerHTML=IMG.logo?`<img src="${IMG.logo}" alt="">`:`<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M2 12a10 10 0 0 1 20 0 5 5 0 0 1-10 0 5 5 0 0 0-10 0" fill="#E5484D"/><path d="M2 12a5 5 0 0 0 10 0 5 5 0 0 1 10 0 10 10 0 0 1-20 0" fill="#3B7BEA"/></svg>`;
+$('#logoAva').innerHTML=IMG.logo?pic(IMG.logo,'alt="" width="36" height="36"'):`<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M2 12a10 10 0 0 1 20 0 5 5 0 0 1-10 0 5 5 0 0 0-10 0" fill="#E5484D"/><path d="M2 12a5 5 0 0 0 10 0 5 5 0 0 1 10 0 10 10 0 0 1-20 0" fill="#3B7BEA"/></svg>`;
 document.querySelectorAll('[data-slot]').forEach(e=>e.innerHTML=slot(e.dataset.slot));
 /* собачка в углу */
 let cornerOff=false;try{cornerOff=localStorage.getItem('cornerOff')==='1'}catch(e){}
-if(!cornerOff){$('#corner').innerHTML=(IMG.corner?`<img src="${IMG.corner}" alt="">`:'<div class="slot">собачка<small>mascot-corner.png</small></div>')+'<button aria-label="Скрыть собачку">×</button>';
+if(!cornerOff){$('#corner').innerHTML=(IMG.corner?pic(IMG.corner,'alt="" width="300" height="330" loading="lazy"'):'<div class="slot">собачка<small>mascot-corner.png</small></div>')+'<button aria-label="Скрыть собачку">×</button>';
 $('#corner button').addEventListener('click',()=>{$('#corner').remove();try{localStorage.setItem('cornerOff','1')}catch(e){}})}
-const emptyBox=msg=>`<div class="empty">${IMG.empty?`<img src="${IMG.empty}" alt="">`:''}<span>${msg}</span></div>`;
+const emptyBox=msg=>`<div class="empty">${IMG.empty?pic(IMG.empty,'alt="" loading="lazy"'):''}<span>${msg}</span></div>`;
 
 /* ---- разделы ---- */
-const secPic=s=>SEC_IMG[s.id]?`<img class="sp" src="${SEC_IMG[s.id]}" alt="" width="320" height="320" loading="lazy">`:`<span class="sp ko" lang="ko">${KO[s.id]||''}</span>`;
+const secPic=s=>SEC_IMG[s.id]?pic(SEC_IMG[s.id],'class="sp" alt="" width="224" height="224" loading="lazy"'):`<span class="sp ko" lang="ko">${KO[s.id]||''}</span>`;
 const secBtn=s=>`<button class="sec" data-sec="${s.id}">${secPic(s)}<span><b>${s.t}</b>${ko(s.id)}<small>${s.s}</small></span></button>`;
 $('#homeSecs').innerHTML=SECS.map(secBtn).join('');
 
 /* ---- места ---- */
 
-const placeCard=p=>`<div class="place"><img src="${p.img||IMG.place}" alt="" width="320" height="320" loading="lazy"><div><span class="k">${esc(p.c)}${p.rec?', <em>советуем</em>':''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div></div>`;
+const placeCard=p=>`<div class="place">${pic(p.img||IMG.place,'alt="" width="192" height="192" loading="lazy"')}<div><span class="k">${esc(p.c)}${p.rec?', <em>советуем</em>':''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div></div>`;
 $('#homePlaces').innerHTML=PLACES.map(placeCard).join('');
 let pcat='Все';const pcats=['Все',...new Set(PLACES.map(p=>p.c))];
 function drawPlaces(){
@@ -442,7 +452,7 @@ drawPlaces();
 let rcat='Все';const rcats=['Все',...new Set(ROUTES.map(r=>r.c))];
 function drawRoutes(){
   $('#rchips').innerHTML=rcats.map(c=>`<button class="chip np${c===rcat?' on':''}" data-rc="${c}">${c}${c==='Все'?'':' '+ROUTES.filter(r=>r.c===c).length}</button>`).join('');
-  $('#rgrid').innerHTML=ROUTES.filter(r=>rcat==='Все'||r.c===rcat).sort((a,b)=>!!b.id-!!a.id).map(r=>`<${r.id?`a href="#r-${r.id}"`:'div'} class="route">${ROUTE_IMG[r.img]?`<img src="${ROUTE_IMG[r.img]}" alt="" width="800" height="600" loading="lazy">`:''}<span class="k">${r.c}</span><h3>${r.t}</h3><p>${r.d}</p><div class="f">${r.f.join(', ')}</div>${r.id?'<span class="ropen">План, карта и цены →</span>':''}</${r.id?'a':'div'}>`).join('');
+  $('#rgrid').innerHTML=ROUTES.filter(r=>rcat==='Все'||r.c===rcat).sort((a,b)=>!!b.id-!!a.id).map(r=>`<${r.id?`a href="#r-${r.id}"`:'div'} class="route">${ROUTE_IMG[r.img]?pic(ROUTE_IMG[r.img],'alt="" width="800" height="600" loading="lazy"'):''}<span class="k">${r.c}</span><h3>${r.t}</h3><p>${r.d}</p><div class="f">${r.f.join(', ')}</div>${r.id?'<span class="ropen">План, карта и цены →</span>':''}</${r.id?'a':'div'}>`).join('');
 }
 $('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(b){rcat=b.dataset.rc;drawRoutes()}});
 drawRoutes();
@@ -472,7 +482,7 @@ function drawGuide(){
   $('#glist').innerHTML=`<div class="gh">${secPic(s)}<div><h2>${s.t}</h2><p>${s.s}</p></div></div>`+list.map(g=>{
     if(!g.a)return `<div class="g no soon"><span><b>${esc(g.t)}</b><small>Скоро</small></span></div>`;
     const im=artImg(g.a);
-    return `<a class="g has${im?'':' no'}" href="#a-${g.id}">${im?`<img src="${light(im,'-t')}" alt="" loading="lazy">`:''}<span><b>${esc(g.a.title)}</b><small>Обновлено ${esc(dm(g.a.updated))}</small></span></a>`}).join('');
+    return `<a class="g has${im?'':' no'}" href="#a-${g.id}">${im?pic(light(im,'-t'),'alt="" width="300" height="169" loading="lazy"'):''}<span><b>${esc(g.a.title)}</b><small>Обновлено ${esc(dm(g.a.updated))}</small></span></a>`}).join('');
 }
 $('#side').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b){cur=b.dataset.sec;drawGuide()}});
 $('#homeSecs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b){cur=b.dataset.sec;location.hash='poleznoe';drawGuide()}});
@@ -510,7 +520,7 @@ const timer=setTimeout(()=>{if(!loaded)fail('Лента не загрузила�
 (async()=>{
   try{
     if(typeof claude==='undefined'){
-      const r=await fetch('data/news.json?v='+Date.now());if(!r.ok)throw 0;
+      const r=await fetch('data/news.json',{cache:'no-cache',priority:/^#[ar]-/.test(location.hash)?'low':'auto'});if(!r.ok)throw 0;
       clearTimeout(timer);loaded=true;NEWS=(await r.json()).filter(n=>n&&n.title).sort((a,b)=>(b.ts||0)-(a.ts||0));drawNews();return}
     const db=await claude.use('db');
     if(!db){clearTimeout(timer);fail('Лента доступна после входа в аккаунт.');return}
@@ -554,7 +564,8 @@ const BLK={
   steps:b=>`<ol class="steps">${b.items.map(x=>`<li><b>${esc(x.title)}</b>${md(x.text)}</li>`).join('')}</ol>`,
   call:b=>`<div class="call ${b.kind||'info'}"><b>${esc(b.title||'')}</b><p>${md(b.text)}</p></div>`,
   table:b=>`<div class="tbl"><table><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
-  img:b=>okImg(b.src)?`<figure class="fig"><img src="${light(b.src)}" alt="${esc(b.alt||'')}"${light(b.src)!==b.src?` width="1280" height="720" srcset="${light(b.src,'-s')} 760w, ${light(b.src)} 1280w" sizes="(max-width:800px) 100vw, 760px" style="background-image:url(${light(b.src,'-t')})"`:''}>${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:'', /* без файла картинка просто не показывается */
+  img:b=>{const s=okImg(b.src);if(!s)return '';const l=light(s),n=/^img\/w\/([\w-]+)\.webp$/.exec(l); /* без файла картинка просто не показывается */
+    return `<figure class="fig">${pic(l,`alt="${esc(b.alt||'')}"${n?' width="1280" height="720" fetchpriority="high"':''}`,n?{set:[[n[1]+'-s',760],[n[1],1280]],sizes:'(max-width:800px) 100vw, 760px'}:{})}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`},
   faq:b=>`<div class="faq">${b.items.map(x=>`<details><summary>${esc(x.q)}</summary><p>${md(x.a)}</p></details>`).join('')}</div>`,
   cta:b=>`<div class="acta"><div><b>${esc(b.title)}</b><p>${md(b.text)}</p></div>${safeUrl(b.url)?`<a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.btn||'Открыть')}</a>`:''}</div>`,
   video:b=>safeUrl(b.url)?`<a class="vid" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span><small>Видеоинструкция на YouTube</small><b>${esc(b.title)}</b>${b.note?`<em>${esc(b.note)}</em>`:''}</span></a>`:'',
@@ -582,7 +593,7 @@ function drawArticle(id){
 $('#artBox').addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(t){e.preventDefault();document.getElementById(t.dataset.to)?.scrollIntoView({behavior:'smooth'})}});
 let loadedArts=false,warmAll=()=>{};
 const gotArts=list=>{loadedArts=true;ARTS={};list.forEach(a=>{if(a&&a.title)ARTS[a.id]=a});drawGuide();warmAll();const h=location.hash.slice(1);if(h.startsWith('a-'))drawArticle(h.slice(2));};
-(async()=>{try{if(typeof claude==='undefined'){const r=await fetch('data/articles.json?v='+Date.now());if(r.ok)gotArts(await r.json());return}
+(async()=>{try{if(typeof claude==='undefined'){const r=await fetch('data/articles.json',{cache:'no-cache',priority:/^#(a-|poleznoe)/.test(location.hash)?'high':'low'});if(r.ok)gotArts(await r.json());return}
   const db=await claude.use('db');if(!db)return;
   db.collection('articles').onSnapshot(snap=>{loadedArts=true;ARTS={};snap.docs.forEach(d=>{const a=d.data();if(a&&a.title)ARTS[a.id||d.id]={...a,id:a.id||d.id}});drawGuide();warmAll();const h=location.hash.slice(1);if(h.startsWith('a-'))drawArticle(h.slice(2));});
 }catch(e){}})();
@@ -592,7 +603,7 @@ const VIEWS=[['home','Сегодня','star'],['news','Новости','news'],[
 $('#bnav').innerHTML=VIEWS.filter(v=>v[0]!=='marshruty').map(v=>`<a href="#${v[0]}">${ic(v[2],22)}${v[1]}</a>`).join('');
 document.querySelectorAll('.crumbs').forEach(c=>{const v=VIEWS.find(x=>'v-'+x[0]===c.closest('.view').id);c.innerHTML=`<a class="back" href="#home">← Главная</a><span class="path"><a href="#home">Главная</a> / ${v[1]}</span>`});
 /* файл с картами грузится только на странице маршрута */
-const openRoute=id=>{const b=$('#rtBox'),go=()=>{if(location.hash==='#r-'+id)drawRoute(id,b,md)};if(window.drawRoute)return go();b.innerHTML=emptyBox('Загружаю…');let s=$('#rtJs');if(!s){s=document.createElement('script');s.id='rtJs';s.src='js/routes.js?v=4';document.head.append(s)}s.addEventListener('load',go);s.addEventListener('error',()=>{s.remove();b.innerHTML=emptyBox('Не получилось загрузить маршрут. Обновите страницу.')})};
+const openRoute=id=>{const b=$('#rtBox'),go=()=>{if(location.hash==='#r-'+id)drawRoute(id,b,md,pic)};if(window.drawRoute)return go();b.innerHTML=emptyBox('Загружаю…');let s=$('#rtJs');if(!s){s=document.createElement('script');s.id='rtJs';s.src=RJS;document.head.append(s)}s.addEventListener('load',go);s.addEventListener('error',()=>{s.remove();b.innerHTML=emptyBox('Не получилось загрузить маршрут. Обновите страницу.')})};
 function route(){
   const h=(location.hash||'#home').slice(1);
   document.body.classList.toggle('homeon',!/^[ar]-/.test(h)&&(h==='home'||!VIEWS.some(x=>x[0]===h)));
@@ -602,15 +613,38 @@ function route(){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#topnav a,#bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
 }
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-/* загрузка заранее: сначала открытая страница, потом тихо картинки остальных разделов и миниатюры */
-const warmed=new Set(),warm=s=>{if(s&&!warmed.has(s)){warmed.add(s);const i=new Image();i.fetchPriority='low';i.decoding='async';i.src=s}};
-let ready=false;const save=navigator.connection&&navigator.connection.saveData;
-warmAll=()=>{if(!ready||save)return;['pageNews','pageAfisha','pagePoleznoe','pageMesta','pageMarshruty'].forEach(k=>warm(IMG[k]));Object.values(ARTS).forEach(a=>{const s=artImg(a);if(light(s)!==s)warm(light(s,'-t'))})};
-const later=()=>setTimeout(()=>{ready=true;warmAll()},300);
+/* назад — на то же место, где читали. at: сколько страниц открыто внутри сайта */
+let at=0,rep=false;const seen=[];
+const stamp=d=>{at=d;try{history.replaceState({d},'')}catch(e){}};
+history.state&&Number.isInteger(history.state.d)?at=history.state.d:stamp(0);
+addEventListener('hashchange',()=>{const y=scrollY,s=history.state,old=!!s&&Number.isInteger(s.d);if(!rep)seen[at]=y;if(old)at=s.d;else stamp(rep?at:at+1);rep=false;route();scrollTo(0,old&&seen[at]||0)});
+addEventListener('pagehide',()=>{try{history.scrollRestoration='auto'}catch(e){}});
+const goBack=()=>{if(at>0)return history.back();const h=location.hash.slice(1),a=ARTS[h.slice(2)];if(h.startsWith('a-')&&a){cur=a.sec;drawGuide()}
+  const to=h.startsWith('a-')?'#poleznoe':h.startsWith('r-')?'#marshruty':'#home';if(to.slice(1)!==h&&!document.body.classList.contains('homeon')){rep=true;location.replace(to)}};
+/* свайп вбок = назад. Таблицы и ленты кнопок, которые сами листаются вбок, не трогаем; у самого края экрана работает жест телефона */
+{const tip=document.createElement('div');tip.className='swb';tip.setAttribute('aria-hidden','true');tip.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';document.body.append(tip);
+let g=null;const FULL=90,off=()=>{g=null;tip.style.visibility='';tip.classList.remove('go')};
+const slides=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
+addEventListener('touchstart',e=>{off();const t=e.touches[0],v=window.visualViewport;if(e.touches.length>1||t.clientX<24||t.clientX>innerWidth-24||(v&&v.scale>1.05)||(at<1&&document.body.classList.contains('homeon'))||e.target.closest('input,textarea,select,.bnav')||slides(e.target)||String(getSelection()))return;g={x:t.clientX,y:t.clientY,t:e.timeStamp,dx:0,on:false}},{passive:true});
+addEventListener('touchmove',e=>{if(!g)return;if(e.touches.length>1)return off();const t=e.touches[0],dx=t.clientX-g.x,dy=Math.abs(t.clientY-g.y),ax=Math.abs(dx);
+  if(!g.on){if(dy>10&&dy>=ax)return off();if(ax<14||ax<dy*1.6)return;g.on=true}
+  if(dy>80)return off();g.dx=dx;const p=Math.min(1,ax/FULL);tip.style.left=dx>0?(p*28-12)+'px':'auto';tip.style.right=dx>0?'auto':(p*28-12)+'px';tip.style.opacity=p;tip.style.visibility='visible';tip.classList.toggle('go',p===1)},{passive:true});
+addEventListener('touchend',e=>{const s=g;off();if(!s||!s.on)return;const ax=Math.abs(s.dx);if(ax>=FULL||ax>48&&e.timeStamp-s.t<260)goBack()},{passive:true});
+addEventListener('touchcancel',off,{passive:true})}
+/* загрузка заранее: когда открытая страница готова, по четыре штуки тихо догружаем то, что ниже, потом остальные разделы */
+const warmed=new Set(),line=[];let busy=0,ext='webp';
+const step=()=>{while(busy<4&&line.length){busy++;const i=new Image(),n=()=>{busy--;step()};i.fetchPriority='low';i.decoding='async';i.onload=i.onerror=n;i.src=line.shift()}};
+const warm=(s,now)=>{if(!s)return;s=s.replace(/^(img\/w\/.+)\.webp$/,(m,f)=>f+'.'+ext);if(warmed.has(s))return;warmed.add(s);if(now){const i=new Image();i.src=s}else{line.push(s);step()}};
+let ready=false;const net=navigator.connection||{},save=net.saveData||/2g|3g/.test(net.effectiveType||'');
+warmAll=()=>{if(!ready)return;const h=location.hash.slice(1),rt=/^(r-|marshruty)/.test(h),home=()=>{Object.values(SEC_IMG).forEach(s=>warm(s));warm(IMG.place);['arc','sim','tmoney'].forEach(k=>warm(`img/w/art-${k}-s.webp`))},trips=()=>ROUTES.forEach(r=>warm(ROUTE_IMG[r.img])),thumbs=()=>Object.values(ARTS).forEach(a=>{const s=artImg(a);if(light(s)!==s)warm(light(s,'-t'))});
+  if(document.body.classList.contains('homeon'))home();if(rt)trips();if(h==='poleznoe')thumbs();if(save)return;
+  warm(`img/w/hero-wide${innerWidth>960?'':'-s'}.webp`);home();['pagePoleznoe','pageNews','pageMarshruty','pageAfisha','pageMesta'].forEach(k=>warm(IMG[k]));if(loadedArts)thumbs();trips()};
+const later=()=>setTimeout(()=>{ready=true;try{history.scrollRestoration='manual'}catch(e){}const l=$('#logoAva img');if(l&&/\.avif/.test(l.currentSrc))ext='avif';warmAll()},300);
 document.readyState==='complete'?later():addEventListener('load',later);
+/* картинки остаются в телефоне: при следующем открытии сайта они уже на месте */
+if(typeof claude==='undefined'&&'serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* навели или коснулись ссылки на статью — её картинка уже грузится */
-const ahead=e=>{const l=e.target.closest&&e.target.closest('a[href^="#a-"]');const a=l&&ARTS[l.getAttribute('href').slice(3)];if(a){const s=artImg(a);if(s)warm(light(s,innerWidth*devicePixelRatio>800?'':'-s'))}};
+const ahead=e=>{const l=e.target.closest&&e.target.closest('a[href^="#a-"]');const a=l&&ARTS[l.getAttribute('href').slice(3)];if(a){const s=artImg(a);if(s)warm(light(s,innerWidth*devicePixelRatio>800?'':'-s'),true)}};
 addEventListener('pointerover',ahead,{passive:true});addEventListener('touchstart',ahead,{passive:true});
 route();
 }
