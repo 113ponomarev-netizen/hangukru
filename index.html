@@ -110,7 +110,7 @@ a.top1:hover h3,a.n:hover h3,a.item:hover h3,.gd:hover b,.g.has:hover b{text-dec
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:24px}
 .route{border-top:1px solid var(--ink);padding-top:16px}
 .route img{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--sky);object-fit:cover;border-radius:12px;margin-bottom:12px}
-.route h3{font-size:24px;margin:4px 0 8px}.route p{margin:0 0 12px}.route .f{font-size:14px;color:var(--mute)}
+.route h3{font-size:24px;margin:4px 0 8px}.route p{margin:0 0 12px}.route .f{font-size:14px;color:var(--mute)}.ropen{display:inline-block;margin-top:10px;color:var(--rose);font-weight:500}a.route:hover h3,a.route:hover .ropen{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 /* статья */
 .ahead h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.02em;margin:12px 0 16px;max-width:20em}
 .sec-tag{color:var(--rose);font-weight:500;margin-top:12px}
@@ -277,11 +277,12 @@ footer p{margin:8px 0 0;max-width:30em;opacity:.85}.disc{margin-top:32px;padding
   <div class="pagehead"><div><div class="crumbs"></div><h1>Маршруты по Корее</h1><p>Поездки на день и на выходные: от Сеула до Пусана, Чеджу и Сораксана. План по дням, время в пути, как добраться.</p></div><div data-slot="pageMarshruty"></div></div>
   <div class="chips" id="rchips"></div>
   <div class="rgrid" id="rgrid"></div>
-  <div class="sample">Маршруты — черновые описания, время и расстояния ориентировочные.</div>
+  <div class="sample">Пусан, Чеджу и Удо — готовые планы с картой, адресами и бюджетом. Остальные пока короткие описания, время и расстояния ориентировочные.</div>
 </section>
 
 <!-- ============ ARTICLE ============ -->
 <section class="view" id="v-article"><div id="artBox"></div></section>
+<section class="view" id="v-route"><div id="rtBox"></div></section>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -379,9 +380,9 @@ const ROUTES=[
 {n:4,c:'С ночёвкой',t:'Сокчхо и Сораксан',d:'Канатка к крепости Квонгымсон, рыбный рынок, пляж и рассвет над морем.',f:['2 дня','автобус','≈ 210 км'],img:'route-seorak'},
 {n:5,c:'С ночёвкой',t:'Чонджу: деревня ханоков',d:'Ночь в традиционном доме, пибимпап, ночной рынок Намбу.',f:['2 дня','KTX','≈ 230 км'],img:'route-jeonju'},
 {n:6,c:'С ночёвкой',t:'Кёнджу',d:'Пульгукса, гробницы Тэрынвон, пруд Вольджи в подсветке.',f:['2 дня','KTX','≈ 370 км'],img:'route-gyeongju'},
-{n:7,c:'С ночёвкой',t:'Пусан за выходные',d:'Хэундэ, Камчхон, рынок Чагальчхи, храм Хэдон Ёнгунса у моря.',f:['2–3 дня','KTX 2,5 ч','≈ 400 км'],img:'route-busan'},
-{n:8,c:'Острова',t:'Чеджу за три дня',d:'Халласан, Сонсан Ильчхульбон, пещера Манчжангуль, юг с водопадами.',f:['3 дня','самолёт + авто','≈ 300 км'],img:'route-jeju'},
-{n:9,c:'Острова',t:'Удо и восток Чеджу',d:'Паром на Удо, велосипед вокруг острова, арахисовое мороженое.',f:['1 день','паром','≈ 30 км'],img:'route-udo'},
+{n:7,c:'С ночёвкой',t:'Пусан за выходные',d:'Хэундэ, Камчхон, рынок Чагальчхи, храм Хэдон Ёнгунса у моря.',f:['2 дня','KTX и метро','10 мест на карте'],img:'route-busan',id:'busan'},
+{n:8,c:'Острова',t:'Чеджу за три дня',d:'Сонсан Ильчхульбон на рассвете, пещера Манчжангуль, юг с водопадами, западные пляжи.',f:['3 дня','машина или автобус','17 мест на карте'],img:'route-jeju',id:'jeju'},
+{n:9,c:'Острова',t:'Остров Удо за день',d:'Паром на Удо, велосипед вокруг острова, арахисовое мороженое.',f:['1 день','паром и велосипед','7 мест на карте'],img:'route-udo',id:'udo'},
 ];
 
 const EVENTS=[
@@ -441,7 +442,7 @@ drawPlaces();
 let rcat='Все';const rcats=['Все',...new Set(ROUTES.map(r=>r.c))];
 function drawRoutes(){
   $('#rchips').innerHTML=rcats.map(c=>`<button class="chip np${c===rcat?' on':''}" data-rc="${c}">${c}${c==='Все'?'':' '+ROUTES.filter(r=>r.c===c).length}</button>`).join('');
-  $('#rgrid').innerHTML=ROUTES.filter(r=>rcat==='Все'||r.c===rcat).map(r=>`<div class="route">${ROUTE_IMG[r.img]?`<img src="${ROUTE_IMG[r.img]}" alt="" width="800" height="600" loading="lazy">`:''}<span class="k">${r.c}</span><h3>${r.t}</h3><p>${r.d}</p><div class="f">${r.f.join(', ')}</div></div>`).join('');
+  $('#rgrid').innerHTML=ROUTES.filter(r=>rcat==='Все'||r.c===rcat).sort((a,b)=>!!b.id-!!a.id).map(r=>`<${r.id?`a href="#r-${r.id}"`:'div'} class="route">${ROUTE_IMG[r.img]?`<img src="${ROUTE_IMG[r.img]}" alt="" width="800" height="600" loading="lazy">`:''}<span class="k">${r.c}</span><h3>${r.t}</h3><p>${r.d}</p><div class="f">${r.f.join(', ')}</div>${r.id?'<span class="ropen">План, карта и цены →</span>':''}</${r.id?'a':'div'}>`).join('');
 }
 $('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(b){rcat=b.dataset.rc;drawRoutes()}});
 drawRoutes();
@@ -532,7 +533,7 @@ q.addEventListener('input',()=>{
     ...NEWS.filter(n=>(n.title+' '+n.text).toLowerCase().includes(s)).slice(0,6).map(n=>`<a href="#news"><b>${esc(n.title)}</b><small>Новость · ${esc(dm(n.date))}</small></a>`),
     ...EVENTS.filter(e=>(e.t+' '+e.w).toLowerCase().includes(s)).map(e=>`<a href="#afisha"><b>${esc(e.t)}</b><small>Афиша · ${esc(dm(e.d))}</small></a>`),
     ...PLACES.filter(p=>(p.n+' '+p.d+' '+p.c).toLowerCase().includes(s)).map(p=>`<a href="#mesta"><b>${esc(p.n)}</b><small>Место · ${esc(p.c)}</small></a>`),
-    ...ROUTES.filter(r=>(r.t+' '+r.d).toLowerCase().includes(s)).map(r=>`<a href="#marshruty"><b>${esc(r.t)}</b><small>Маршрут · ${esc(r.c)}</small></a>`),
+    ...ROUTES.filter(r=>(r.t+' '+r.d).toLowerCase().includes(s)).map(r=>`<a href="#${r.id?'r-'+r.id:'marshruty'}"><b>${esc(r.t)}</b><small>Маршрут · ${esc(r.c)}</small></a>`),
   ];
   res.innerHTML=hits.length?hits.slice(0,12).join(''):'<div class="empty">Ничего не нашлось</div>';
   res.classList.add('on');
@@ -590,10 +591,13 @@ const gotArts=list=>{loadedArts=true;ARTS={};list.forEach(a=>{if(a&&a.title)ARTS
 const VIEWS=[['home','Сегодня','star'],['news','Новости','news'],['afisha','Афиша','tix'],['poleznoe','Полезное','doc'],['mesta','Места','pin'],['marshruty','Маршруты','map']];
 $('#bnav').innerHTML=VIEWS.filter(v=>v[0]!=='marshruty').map(v=>`<a href="#${v[0]}">${ic(v[2],22)}${v[1]}</a>`).join('');
 document.querySelectorAll('.crumbs').forEach(c=>{const v=VIEWS.find(x=>'v-'+x[0]===c.closest('.view').id);c.innerHTML=`<a class="back" href="#home">← Главная</a><span class="path"><a href="#home">Главная</a> / ${v[1]}</span>`});
+/* файл с картами грузится только на странице маршрута */
+const openRoute=id=>{const b=$('#rtBox'),go=()=>{if(location.hash==='#r-'+id)drawRoute(id,b,md)};if(window.drawRoute)return go();b.innerHTML=emptyBox('Загружаю…');let s=$('#rtJs');if(!s){s=document.createElement('script');s.id='rtJs';s.src='js/routes.js';document.head.append(s)}s.addEventListener('load',go);s.addEventListener('error',()=>{s.remove();b.innerHTML=emptyBox('Не получилось загрузить маршрут. Обновите страницу.')})};
 function route(){
   const h=(location.hash||'#home').slice(1);
-  document.body.classList.toggle('homeon',!h.startsWith('a-')&&(h==='home'||!VIEWS.some(x=>x[0]===h)));
+  document.body.classList.toggle('homeon',!/^[ar]-/.test(h)&&(h==='home'||!VIEWS.some(x=>x[0]===h)));
   if(h.startsWith('a-')){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-article'));drawArticle(h.slice(2));document.querySelectorAll('#topnav a,#bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#poleznoe'));return}
+  if(h.startsWith('r-')){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-route'));openRoute(h.slice(2));document.querySelectorAll('#topnav a,#bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#marshruty'));return}
   const v=VIEWS.some(x=>x[0]===h)?h:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#topnav a,#bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
