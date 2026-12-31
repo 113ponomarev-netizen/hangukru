@@ -65,7 +65,7 @@ a.top1:hover h3,a.n:hover h3,a.item:hover h3,.gd:hover b,.g.has:hover b{text-dec
 .ev>b{font-size:56px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .ev h3{font-size:20px;line-height:1.3}.ev p{margin:2px 0 0;color:var(--mute)}
 .pl{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px}
-.place{border-top:1px solid var(--hair);padding:16px 0 24px}
+.place{border-top:1px solid var(--hair);padding:16px 0 24px;display:flex;gap:14px;align-items:flex-start}.place img{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover}
 .place h3{font-size:18px;line-height:1.3;margin:2px 0 4px}.place p{margin:0;font-size:15px;color:var(--mute)}
 .place em{font-style:normal;color:var(--rose)}
 .sample,.note{font-size:14px;color:var(--mute);margin:16px 0}
@@ -109,7 +109,7 @@ a.top1:hover h3,a.n:hover h3,a.item:hover h3,.gd:hover b,.g.has:hover b{text-dec
 .g.no{grid-template-columns:minmax(0,1fr)}.g.soon b{color:var(--mute);font-weight:400;font-size:17px}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:24px}
 .route{border-top:1px solid var(--ink);padding-top:16px}
-.route img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.route img{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--sky);object-fit:cover;border-radius:12px;margin-bottom:12px}
 .route h3{font-size:24px;margin:4px 0 8px}.route p{margin:0 0 12px}.route .f{font-size:14px;color:var(--mute)}
 /* статья */
 .ahead h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.02em;margin:12px 0 16px;max-width:20em}
@@ -305,8 +305,8 @@ const NEWS_OK=/^https:\/\/([a-z0-9-]+\.)*(go\.kr|yna\.co\.kr|koreaherald\.com|he
 const newsUrl=u=>NEWS_OK.test(u||'')?u:'';
 
 /* ===== КАРТИНКИ: когда файл готов, впишите путь, например hero:'img/hero-main.png' ===== */
-const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'img/w/mascot-corner.webp',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/w/empty.webp',pageNews:'img/w/page-news.webp',pageAfisha:'img/w/page-afisha.webp',pagePoleznoe:'img/w/page-poleznoe.webp',pageMesta:'img/w/page-mesta.webp',pageMarshruty:'img/w/page-marshruty.webp',place:''};
-const ROUTE_IMG={}; const SEC_IMG=Object.fromEntries(['vizy','dokumenty','dengi','svyaz','transport','zhilyo','zdorovye','bezopasnost'].map(k=>[k,`img/w/sec-${k}.webp`]));
+const IMG={logo:'img/logo.jpg',hero:'img/hero-main.jpg',corner:'img/w/mascot-corner.webp',recommend:'img/face.jpg',cta:'img/face.jpg',empty:'img/w/empty.webp',pageNews:'img/w/page-news.webp',pageAfisha:'img/w/page-afisha.webp',pagePoleznoe:'img/w/page-poleznoe.webp',pageMesta:'img/w/page-mesta.webp',pageMarshruty:'img/w/page-marshruty.webp',place:'img/w/place-default.webp'};
+const ROUTE_IMG=Object.fromEntries(['seoul','dmz','suwon','seorak','jeonju','gyeongju','busan','jeju','udo'].map(k=>['route-'+k,`img/w/route-${k}.webp`])); const SEC_IMG=Object.fromEntries(['vizy','dokumenty','dengi','svyaz','transport','zhilyo','zdorovye','bezopasnost','rabota','eda','semya'].map(k=>[k,`img/w/sec-${k}.webp`]));
 /* лёгкие копии картинок лежат в img/w: -t миниатюра, -s средняя, без метки крупная. Новой картинки в списке нет — берётся сам файл */
 const LIGHT=new Set(["art-apps","art-arc","art-arrival","art-bank-account","art-bank-arc","art-border-refusal","art-daiso","art-f4","art-first-steps","art-hikorea-booking","art-home-internet","art-intercity-bus","art-jjimjilbang","art-k-eta","art-keta-refusal","art-konbini","art-leave-with-arc","art-parcel","art-remittance","art-sim","art-stay","art-tmoney","art-wage","art-wowpass"]);
 const light=(s,z='')=>{const m=/^img\/(art-[\w-]+)\.jpg$/.exec(s||'');return m&&LIGHT.has(m[1])?`img/w/${m[1]}${z}.webp`:s};
@@ -427,7 +427,7 @@ $('#homeSecs').innerHTML=SECS.map(secBtn).join('');
 
 /* ---- места ---- */
 
-const placeCard=p=>`<div class="place"><span class="k">${esc(p.c)}${p.rec?', <em>советуем</em>':''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div>`;
+const placeCard=p=>`<div class="place"><img src="${p.img||IMG.place}" alt="" width="320" height="320" loading="lazy"><div><span class="k">${esc(p.c)}${p.rec?', <em>советуем</em>':''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div></div>`;
 $('#homePlaces').innerHTML=PLACES.map(placeCard).join('');
 let pcat='Все';const pcats=['Все',...new Set(PLACES.map(p=>p.c))];
 function drawPlaces(){
@@ -441,7 +441,7 @@ drawPlaces();
 let rcat='Все';const rcats=['Все',...new Set(ROUTES.map(r=>r.c))];
 function drawRoutes(){
   $('#rchips').innerHTML=rcats.map(c=>`<button class="chip np${c===rcat?' on':''}" data-rc="${c}">${c}${c==='Все'?'':' '+ROUTES.filter(r=>r.c===c).length}</button>`).join('');
-  $('#rgrid').innerHTML=ROUTES.filter(r=>rcat==='Все'||r.c===rcat).map(r=>`<div class="route">${ROUTE_IMG[r.img]?`<img src="${ROUTE_IMG[r.img]}" alt="">`:''}<span class="k">${r.c}</span><h3>${r.t}</h3><p>${r.d}</p><div class="f">${r.f.join(', ')}</div></div>`).join('');
+  $('#rgrid').innerHTML=ROUTES.filter(r=>rcat==='Все'||r.c===rcat).map(r=>`<div class="route">${ROUTE_IMG[r.img]?`<img src="${ROUTE_IMG[r.img]}" alt="" width="800" height="600" loading="lazy">`:''}<span class="k">${r.c}</span><h3>${r.t}</h3><p>${r.d}</p><div class="f">${r.f.join(', ')}</div></div>`).join('');
 }
 $('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(b){rcat=b.dataset.rc;drawRoutes()}});
 drawRoutes();
